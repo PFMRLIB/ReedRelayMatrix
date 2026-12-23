@@ -1,0 +1,34 @@
+# KiCAD temp/backup files
+*.lck
+*.bak
+*.tmp
+
+# KiCAD backup
+ReedRelayMatrix-backups/
+
+# Generated gerbers
+output/
+
+# Intermediate files
+doc/tasks/
+tools/scripts/
+
+# Python environment
+tools/pyenv/
+
+# Components from the libraries are not allowed to be tracked
+components/**/*.dcm
+components/**/*.lib
+components/**/*.mod
+components/**/*.kicad_sym
+components/**/*.kicad_mod
+components/**/*.stp
+components/**/*.step
+components/**/*.wrl
+
+components/**/*.pcblib
+components/**/*.schlib
+
+# Will disclose later
+AGENTS.md
+doc/instructions/

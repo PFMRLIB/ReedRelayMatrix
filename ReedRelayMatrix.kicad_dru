@@ -1,0 +1,39 @@
+(version 1)
+(rule "General track width floor"
+    (condition "A.NetClass != 'ReedSignal' && A.NetClass != 'MDI100' && A.NetClass != 'USBHS90'")
+    (constraint track_width (min 0.20mm)))
+(rule "Reed contact conductors"
+    (condition "A.NetClass == 'ReedSignal'")
+    (constraint track_width (min 0.15mm) (opt 0.15mm) (max 0.15mm))
+    (constraint disallow via))
+(rule "Reed coil and chain conductors"
+    (condition "A.NetClass == 'ReedControl'")
+    (constraint track_width (min 0.20mm) (opt 0.20mm) (max 0.20mm)))
+(rule "Reed coil and chain layers"
+    (condition "A.NetClass == 'ReedControl' && A.Layer != 'F.Cu' && A.Layer != 'B.Cu' && A.Layer != 'In3.Cu'")
+    (constraint disallow track))
+(rule "Columns stay on front"
+    (condition "A.NetName == '/Reed Matrix/COL_*' && A.Layer != 'F.Cu'")
+    (constraint disallow track))
+(rule "Rows stay on back"
+    (condition "A.NetName == '/Reed Matrix/ROW_*' && A.Layer != 'B.Cu'")
+    (constraint disallow track))
+
+# JLC06161H-3313. S is edge to edge. Pad fanouts may open the gap.
+(rule "MDI 100 ohm front copper"
+    (condition "A.NetClass == 'MDI100'")
+    (constraint track_width (min 0.12mm) (opt 0.12mm) (max 0.12mm))
+    (constraint diff_pair_gap (min 0.20mm) (opt 0.20mm))
+    (constraint disallow via))
+(rule "USB HS 90 ohm front copper"
+    (condition "A.NetClass == 'USBHS90'")
+    (constraint track_width (min 0.15mm) (opt 0.15mm) (max 0.15mm))
+    (constraint diff_pair_gap (min 0.20mm) (opt 0.20mm))
+    (constraint disallow via))
+(rule "MDI and USB HS stay on front"
+    (condition "(A.NetClass == 'MDI100' || A.NetClass == 'USBHS90') && A.Layer != 'F.Cu'")
+    (constraint disallow track))
+# Only reduce the clearance to the outer GNDS pour. Keep the 0.8 mm isolation everywhere else.
+(rule "Relay 50 ohm outer coplanar GNDS"
+    (condition "A.NetClass == 'ReedSignal' && B.Type == 'Zone' && B.NetName == 'GNDS' && (B.Layer == 'F.Cu' || B.Layer == 'B.Cu')")
+    (constraint clearance (min 0.30mm)))

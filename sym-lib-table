@@ -1,0 +1,7 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "NCV7240BDPR2G") (type "KiCad") (uri "${KIPRJMOD}/components/NCV7240BDPR2G/NCV7240BDPR2G.kicad_sym") (options "") (descr ""))
+	(lib (name "CHXXX") (type "Altium") (uri "${KIPRJMOD}/components/wch/CHXXX.schlib") (options "") (descr ""))
+	(lib (name "TYPE-C-31-M-12") (type "KiCad") (uri "${KIPRJMOD}/components/TYPE-C-31-M-12/TYPE-C-31-M-12.kicad_sym") (options "") (descr ""))
+	(lib (name "TPS259470ARPWR") (type "KiCad") (uri "${KIPRJMOD}/components/TPS259470ARPWR/TPS259470ARPWR.kicad_sym") (options "") (descr ""))
+)
